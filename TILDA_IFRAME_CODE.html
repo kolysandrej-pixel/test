@@ -1,0 +1,191 @@
+<!-- ================================================= -->
+<!-- КОД ДЛЯ ВСТРАИВАНИЯ В TILDA (Блок T123)          -->
+<!-- ================================================= -->
+
+<!-- ВАРИАНТ 1: Полностраничный iframe (рекомендуется) -->
+<!-- Используйте, если вся страница Tilda = ваш лендинг -->
+
+<!DOCTYPE html>
+<html style="height: 100%; margin: 0; padding: 0;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notos AI - AI-ассистенты под ключ</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        #notos-iframe {
+            border: none;
+            width: 100%;
+            height: 100vh;
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <iframe 
+        id="notos-iframe"
+        src="https://ВСТАВЬТЕ-СЮДА-ВАШУ-ССЫЛКУ.vercel.app"
+        title="Notos AI Landing"
+    ></iframe>
+    
+    <script>
+        // Автоматическая прокрутка iframe наверх при загрузке
+        window.addEventListener('load', function() {
+            var iframe = document.getElementById('notos-iframe');
+            iframe.contentWindow.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
+
+
+<!-- ================================================= -->
+
+
+<!-- ВАРИАНТ 2: Блок на странице -->
+<!-- Используйте, если лендинг - это один из блоков страницы Tilda -->
+
+<div style="width: 100%; margin: 0; padding: 0;">
+    <iframe 
+        src="https://ВСТАВЬТЕ-СЮДА-ВАШУ-ССЫЛКУ.vercel.app" 
+        width="100%" 
+        height="5000"
+        frameborder="0"
+        scrolling="no"
+        style="border: none; display: block; margin: 0; padding: 0;"
+        title="Notos AI Landing"
+    ></iframe>
+</div>
+
+
+<!-- ================================================= -->
+
+
+<!-- ВАРИАНТ 3: Адаптивный блок с авто-высотой -->
+<!-- Продвинутый вариант - автоматически подстраивается под контент -->
+
+<div id="notos-container" style="width: 100%; position: relative; overflow: hidden;">
+    <iframe 
+        id="notos-responsive-iframe"
+        src="https://ВСТАВЬТЕ-СЮДА-ВАШУ-ССЫЛКУ.vercel.app" 
+        width="100%" 
+        height="5000"
+        frameborder="0"
+        style="border: none; display: block;"
+        title="Notos AI Landing"
+    ></iframe>
+</div>
+
+<script>
+    // Скрипт для автоматической подстройки высоты
+    window.addEventListener('message', function(e) {
+        if (e.data && e.data.height) {
+            var iframe = document.getElementById('notos-responsive-iframe');
+            iframe.style.height = e.data.height + 'px';
+        }
+    });
+    
+    // Фоллбэк: если сообщения не приходят, оставляем фиксированную высоту
+    setTimeout(function() {
+        var iframe = document.getElementById('notos-responsive-iframe');
+        if (iframe.style.height === '5000px') {
+            // Высоту можно настроить вручную после просмотра лендинга
+            iframe.style.height = '6000px';
+        }
+    }, 2000);
+</script>
+
+
+<!-- ================================================= -->
+
+
+<!-- ВАРИАНТ 4: С кнопкой "Открыть в новой вкладке" -->
+<!-- Если хотите дать возможность открыть лендинг отдельно -->
+
+<div style="width: 100%; text-align: center; padding: 20px 0; background: #f5f5f5;">
+    <a 
+        href="https://ВСТАВЬТЕ-СЮДА-ВАШУ-ССЫЛКУ.vercel.app" 
+        target="_blank"
+        style="
+            display: inline-block;
+            padding: 12px 24px;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        "
+    >
+        Открыть лендинг в новой вкладке →
+    </a>
+</div>
+
+<div style="width: 100%; margin: 0; padding: 0;">
+    <iframe 
+        src="https://ВСТАВЬТЕ-СЮДА-ВАШУ-ССЫЛКУ.vercel.app" 
+        width="100%" 
+        height="5000"
+        frameborder="0"
+        style="border: none; display: block;"
+        title="Notos AI Landing"
+    ></iframe>
+</div>
+
+
+<!-- ================================================= -->
+<!-- ИНСТРУКЦИЯ ПО ПРИМЕНЕНИЮ                         -->
+<!-- ================================================= -->
+
+<!--
+
+1. СКОПИРУЙТЕ один из вариантов кода выше
+2. ЗАМЕНИТЕ "https://ВСТАВЬТЕ-СЮДА-ВАШУ-ССЫЛКУ.vercel.app" 
+   на ВАШУ реальную ссылку из Vercel
+3. В Tilda:
+   - Добавьте блок T123 (HTML-код)
+   - Вставьте скопированный код
+   - Сохраните и опубликуйте страницу
+
+РЕКОМЕНДАЦИИ:
+
+• Для полностраничного лендинга → используйте ВАРИАНТ 1
+  ⚠️ В настройках страницы Tilda отключите Header и Footer!
+
+• Для блока на странице → используйте ВАРИАНТ 2
+  💡 Настройте высоту (height) под ваш лендинг
+
+• Если нужна гибкость → используйте ВАРИАНТ 3
+
+• Для дополнительного UX → используйте ВАРИАНТ 4
+
+НАСТРОЙКА ВЫСОТЫ:
+
+После публикации откройте страницу и замерьте высоту лендинга:
+1. Откройте DevTools (F12)
+2. В консоли выполните: document.body.scrollHeight
+3. Полученное число + 100px = оптимальная высота для iframe
+4. Обновите параметр height в коде
+
+ПРОБЛЕМЫ:
+
+❌ "Не отображается" 
+   → Проверьте, что ссылка Vercel работает отдельно
+   → Проверьте, что в T123 выбран режим "HTML"
+
+❌ "Обрезается снизу"
+   → Увеличьте параметр height (например, до 6000 или 7000)
+
+❌ "Двойная прокрутка"
+   → Для ВАРИАНТА 1: используйте scrolling="no" в iframe
+   → Для ВАРИАНТА 2: настройте точную высоту
+
+-->
